@@ -1,0 +1,16 @@
+# Virtual environment & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Arsip dataset terkompresi (gunakan folder archive/ yang sudah diekstrak)
+archive.zip
+
+# OS files
+.DS_Store
+Thumbs.db
