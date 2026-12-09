@@ -1,0 +1,9 @@
+Tahap,Nama Metode,KDDTest+ AC (%),Delta vs Rep,Delta vs Paper,KDDTest-21 AC (%),DoS DR (%),Probe DR (%),R2L DR (%),U2R DR (%)
+Paper Acuan (2017),"RNN-IDS (Yin et al., 2017 - Theano)",81.29,+6.03,0.00 (Ref),64.67,83.49,83.40,24.69,11.50
+Sebelum Usulan (Replikasi),"RNN-IDS (Vanilla RNN sigmoid + SGD, 122 fitur)",75.26,0.00 (Base),-6.03,53.27,78.97,74.56,8.84,11.94
+Sesudah Usulan 1 (NoWeight),"CNN_BiGRU_IDS (1D-CNN + BiGRU + AdamW, 122 fitur)",74.68,-0.58,-6.61,52.45,74.99,71.29,1.53,0.00
+Sesudah Usulan 1b (Weighted),CNN_BiGRU_IDS + Smoothed Class Weights (122 fitur),74.30,-0.96,-6.99,51.67,75.76,70.05,4.12,34.33
+Sesudah Usulan 2 (Seed 42),"ResMLP_IDS (Deep Residual MLP + AdamW, 115 fitur, NoWeight)",79.81,+4.55,-1.48,61.96,82.61,70.47,31.23,37.31
+Sesudah Usulan 2 (5 Seed),"ResMLP_IDS (Deep Residual MLP + AdamW, 115 fitur, NoWeight, mean ± std)",78.46 ± 0.81,+3.20,-2.83,59.33 ± 1.53,80.11,70.93,27.31,36.72
+Sesudah Usulan 2b (Weighted),"ResMLP_IDS + Smoothed Class Weights (115 fitur, Seed 42)",79.20,+3.94,-2.09,60.82,82.73,72.41,27.35,44.78
+Paper Pembanding (2026),"CNN-LSTM (Jain et al., 2026 - Tabel 9, Official KDDTest+)",77.61,+2.35,-3.68,—,79.23,58.41,26.59,44.78

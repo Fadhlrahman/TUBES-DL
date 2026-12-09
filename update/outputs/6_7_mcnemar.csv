@@ -1,0 +1,4 @@
+Model A,Model B,"b (A salah, B benar)","c (A benar, B salah)",χ²,p-value,Signifikan p<0.05
+RNN-IDS (Replikasi),ResMLP_IDS,1003,567,120.525,0,✓
+ResMLP_IDS,MLP (fixed),876,380,195.084,0,✓
+RNN-IDS (Replikasi),MLP (fixed),1388,456,470.044,0,✓

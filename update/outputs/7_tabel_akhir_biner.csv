@@ -1,0 +1,12 @@
+Protokol,Sumber,Model,AC (%),DR (%),FPR (%),KDDTest-21 AC,n_seed
+B: KDDTrain+ -> KDDTest+,Yin et al. 2017,RNN-IDS,83.28,72.95,3.07,68.55,1
+B,Jain et al. 2026,CNN-LSTM,79.36,69.43,~7.5 (turunan),—,1
+B,Replikasi kita,RNN-IDS (sigmoid+SGD),77.91,66.76,7.36,57.97,1
+B,Baseline kita,"MLP (fixed, 128-64, Adam)",81.31 ± 0.97,70.66 ± 0.44,4.63 ± 2.04,64.49 ± 1.81,5
+B,Baseline kita,Random Forest,77.04 ± 0.28,61.69 ± 0.49,2.68 ± 0.03,56.31 ± 0.53,5
+B,Baseline kita,Gradient Boosting,79.83 ± 0.41,66.70 ± 0.71,2.82 ± 0.04,61.63 ± 0.78,5
+B,Usulan kita,ResMLP_IDS (115),80.84 ± 0.62,71.23 ± 0.75,6.47 ± 1.07,63.85 ± 1.24,5
+A: split 80:20 KDDTrain+,Kumar et al. 2026,DNN,99.96,99.99,0.38,—,1
+A,Kumar et al. 2026,RNN (seq_len=1),99.13,99.13,0.19,—,1
+A,Jain et al. 2026 (Tabel 5),CNN-LSTM,99.28,98.95,—,—,1
+A,Usulan kita,ResMLP_IDS (122),99.80 ± 0.02,99.72 ± 0.04,0.12 ± 0.02,—,5

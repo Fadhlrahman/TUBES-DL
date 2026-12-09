@@ -1,0 +1,4 @@
+Setting,AC mean,AC std,DR mean,DR std,FPR mean,FPR std,AC21 mean,AC21 std,AC_te mean,AC_te std,DR_te mean,DR_te std,FPR_te mean,FPR_te std,AC_te21 mean,AC_te21 std,time_s mean,time_s std,DR_DoS mean,DR_DoS std,DR_Probe mean,DR_Probe std,DR_R2L mean,DR_R2L std,DR_U2R mean,DR_U2R std,AC_alt mean,AC_alt std,AC21_alt mean,AC21_alt std,DRalt_DoS mean,DRalt_DoS std,DRalt_Probe mean,DRalt_Probe std,DRalt_R2L mean,DRalt_R2L std,DRalt_U2R mean,DRalt_U2R std
+ResMLP biner (115),80.84,0.62,71.23,0.75,6.47,1.07,63.85,1.24,80.84,0.62,71.23,0.75,6.47,1.07,63.85,1.24,124.57,1.67,,,,,,,,,,,,,,,,,,,,
+"ResMLP 5-kelas (115, std map)",78.46,0.81,70.23,0.71,5.46,1.28,59.33,1.53,78.46,0.81,70.23,0.71,5.46,1.28,59.33,1.53,129.84,2.07,80.11,2.44,70.93,1.98,27.31,4.5,36.72,3.61,78.46,0.81,59.33,1.53,80.14,2.44,70.93,1.98,28.61,4.72,12.3,1.21
+"ResMLP 5-kelas (115, Yin map)",78.46,0.81,,,,,59.33,1.53,,,,,,,,,,,80.14,2.44,70.93,1.98,28.61,4.72,12.3,1.21,,,,,,,,,,,,

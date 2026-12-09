@@ -1,0 +1,4 @@
+Varian,AC(%),DR(%),FPR(%),Train(s)
+RNN seq_len=1 (=MLP sigmoid),75.47,62.65,7.58,101.1
+RNN seq_len=10 (replikasi),76.06,63.62,7.5,291.3
+"MLP (80,) ReLU Adam",80.48,68.09,3.14,14.4

@@ -1,0 +1,7 @@
+Tahap,Nama Metode,KDDTest+ AC (%),Delta vs Rep,Delta vs Paper,DR (%),FPR (%),KDDTest-21 AC (%)
+Paper Acuan (2017),"RNN-IDS (Yin et al., 2017 - Theano)",83.28,+5.37,0.00 (Ref),72.95,3.07,68.55
+Sebelum Usulan (Replikasi),"RNN-IDS (Vanilla RNN sigmoid + SGD, 122 fitur)",77.91,0.00 (Base),-5.37,66.76,7.36,57.97
+Sesudah Usulan 1 (Seed 42),"CNN_BiGRU_IDS (1D-CNN + BiGRU + LayerNorm + Dropout + AdamW, 115 fitur)",77.87,-0.04,-5.41,66.53,7.15,57.95
+Sesudah Usulan 2 (Seed 42),"ResMLP_IDS (Deep Residual MLP + BatchNorm1d + GELU + Dropout + AdamW, 115 fitur)",79.84,+1.93,-3.44,70.47,7.77,61.84
+Sesudah Usulan 2 (5 Seed),"ResMLP_IDS (Deep Residual MLP + AdamW, 115 fitur, mean ± std)",80.84 ± 0.62,+2.93,-2.44,71.23 ± 0.75,6.47 ± 1.07,63.85 ± 1.24
+Paper Pembanding (2026),"CNN-LSTM (Jain et al., 2026 - Tabel 6, Official KDDTest+)",79.36,+1.45,-3.92,69.43,—,—

@@ -1,0 +1,9 @@
+Protokol,Sumber,Model,AC (%),KDDTest-21 AC,DoS DR,Probe DR,R2L DR,U2R DR
+B (std map),Yin et al. 2017,RNN-IDS,81.29,64.67,83.49,83.40,24.69,11.50
+B (Yin map),Replikasi kita,RNN-IDS,75.26,53.26,78.99,74.56,9.22,4.00
+B (std map),Replikasi kita,RNN-IDS,75.26,53.27,78.97,74.56,8.84,11.94
+B (std map),Usulan kita,ResMLP_IDS (115),78.46 ± 0.81,59.33 ± 1.53,80.11 ± 2.44,70.93 ± 1.98,27.31 ± 4.50,36.72 ± 3.61
+B (Yin map),Usulan kita,ResMLP_IDS (115),78.46 ± 0.81,59.33 ± 1.53,80.14 ± 2.44,70.93 ± 1.98,28.61 ± 4.72,12.30 ± 1.21
+B (std map),Jain et al. 2026 (Tabel 9),CNN-LSTM,77.61,—,79.23,58.41,26.59,44.78
+A (80:20),Kumar et al. 2026,DNN,99.96,—,100,100,100,100
+A (80:20),Usulan kita,ResMLP_IDS,99.82 ± 0.01,—,—,—,—,—
