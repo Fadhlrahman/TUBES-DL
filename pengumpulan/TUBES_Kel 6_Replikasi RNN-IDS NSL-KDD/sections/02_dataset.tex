@@ -1,0 +1,33 @@
+\section{Methodology}
+\label{sec:method}
+\input{figures/fig_pipeline}
+
+\subsection{Dataset}
+\label{sec:dataset}
+We use NSL-KDD \cite{tavallaee2009nslkdd}. Each network connection has 41 features, of which 38 are numeric and 3 are categorical (\texttt{protocol\_type}, \texttt{service}, \texttt{flag}). \texttt{KDDTrain+} is used for training, while \texttt{KDDTest+} and its harder subset, \texttt{KDDTest-21}, are used for testing. Labels are mapped to a binary task (Normal vs.\ Anomaly) and a five-class task (Normal, DoS, Probe, R2L, U2R), with the distribution given in Table~\ref{tab:dataset}.
+
+\input{tables/tab_dataset}
+
+The data are highly imbalanced, with only 52 U2R and 995 R2L training records. In addition, \texttt{KDDTest+} contains 17 attack types that do not appear in the training data, covering 3,750 records (16.63\%). The per-class counts of Yin et al.\ \cite{yin2017rnnids} can only be reproduced if \texttt{worm} is mapped to R2L and \texttt{httptunnel} to U2R, which raises the U2R test count from 67 to 200. We use the standard mapping and use the Yin mapping only when comparing per-class DR with Yin et al.
+
+% Tabel IV (lima kelas, selebar halaman) dipanggil di sini agar tercetak di atas
+% halaman berikutnya, dekat Bagian III-B. Nomornya dikunci ke IV, lalu dikembalikan.
+\setcounter{table}{3}
+\input{tables/tab_multi}
+\setcounter{table}{1}
+
+\subsection{Pipeline}
+\label{sec:pipeline}
+The research workflow (Fig.~\ref{fig:pipeline}) consists of five stages:
+
+\begin{enumerate}
+  \item \textit{Input (A).} Each sample is one network connection with 41 features and both binary and five-class labels (Section~\ref{sec:dataset}).
+
+  \item \textit{Preprocessing (B).} A $\log_{10}(x+1)$ transform is applied to \texttt{src\_bytes} and \texttt{dst\_bytes}, which reach about $1.4\times10^{9}$, and to \texttt{duration}, which reaches $4.3\times10^{4}$. The three categorical features are one-hot encoded into 122 features, which are then Min--Max scaled. The encoder and scaler are fitted on \texttt{KDDTrain+} only and then applied to \texttt{KDDTest+} and \texttt{KDDTest-21}. Under Protocol A, they are fitted on the whole of \texttt{KDDTrain+} before the 80:20 split. For ResMLP and the binary CNN-BiGRU, the constant feature \texttt{num\_outbound\_cmds} and six features with $|r|>0.95$ are removed, leaving 115 features. Both proposed models also hold out a stratified 15\% of the training data for validation.
+
+  \item \textit{Modeling (C).} Three groups of models are compared. (i) RNN-IDS follows Yin et al.\ \cite{yin2017rnnids}, with 80 sigmoid hidden units trained by SGD with the learning rates and epochs reported in the paper. Because Yin et al.\ do not report the batch size, sequence length, or initialization, we set them ourselves, and the model from the last epoch is evaluated. (ii) The two proposed models are CNN-BiGRU (a 32-filter Conv1D followed by a 64-unit bidirectional GRU \cite{cho2014gru}) and ResMLP (a 128-unit projection and two residual blocks \cite{he2016resnet} with batch normalization \cite{ioffe2015bn} and GELU \cite{hendrycks2016gelu}). Both are trained with AdamW \cite{loshchilov2019adamw} and early stopping on validation loss. (iii) The baselines are six classical models, namely a CART decision tree (the counterpart of J48 in Yin et al.), Naive Bayes, Random Forest, linear SVM, AdaBoost, and HistGradientBoosting (HistGB), plus a 128--64 MLP trained with Adam \cite{kingma2015adam}. The full configurations are given in Section~\ref{sec:setup}.
+
+  \item \textit{Evaluation (D).} Performance is measured by accuracy (AC), detection rate (DR), and false positive rate (FPR), together with the accuracy on \texttt{KDDTest-21} (AC-21). In the five-class task, the overall DR and FPR treat all attacks against Normal, while per-class metrics use a one-vs-rest scheme. Protocol B (\texttt{KDDTrain+} to \texttt{KDDTest+} and \texttt{KDDTest-21}) is the main evaluation. Protocol A uses a stratified random 80:20 split of \texttt{KDDTrain+}, as in Kumar et al.\ \cite{kumar2026anomaly}, whereas Jain et al.\ \cite{jain2026cnnlstm} use 70/15/15. ResMLP and the seven baselines are run with five seeds, and McNemar's test \cite{dietterich1998tests} checks whether the differences between key models are significant. We also recompute the metrics of Yin et al.\ from their confusion matrix, run an ablation on recurrence, and use a hyperparameter grid to estimate the bias of selecting a configuration on \texttt{KDDTest+} (Section~\ref{sec:results}).
+
+  \item \textit{Output (E).} The models predict Normal or Anomaly in the binary task, and Normal, DoS, Probe, R2L, or U2R in the five-class task. These results are compared with Yin et al.\ and two 2026 studies in Section~\ref{sec:results}.
+\end{enumerate}

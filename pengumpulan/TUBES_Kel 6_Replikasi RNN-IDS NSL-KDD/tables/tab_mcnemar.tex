@@ -1,0 +1,20 @@
+% Sumber: update/outputs/6_7_mcnemar.csv (biner, KDDTest+, seed 42)
+\begin{table}[htbp]
+\centering
+\caption{McNemar test on binary KDDTest+ predictions ($n=22{,}544$)}
+\label{tab:mcnemar}
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrc@{}}
+\toprule
+\textbf{Model A} & \textbf{Model B} & $b$ & $c$ & $\chi^2$ & $p<0.05$ \\
+\midrule
+RNN-IDS (rep.) & ResMLP & 1{,}003 & 567 & 120.53 & \checkmark \\
+ResMLP                & MLP    &    876  & 380 & 195.08 & \checkmark \\
+RNN-IDS (rep.) & MLP    & 1{,}388 & 456 & 470.04 & \checkmark \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\columnwidth}\scriptsize
+$b$: A wrong, B correct; $c$: A correct, B wrong. ResMLP and MLP use seed 42.
+\end{minipage}
+\end{table}

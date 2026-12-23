@@ -1,0 +1,16 @@
+% Sumber: update/outputs/6_5_ablasi_seqlen.csv (biner, KDDTest+, 40 epoch, 1 seed)
+\begin{table}[H]
+\centering
+\caption{Ablation of recurrence (binary, 1 seed, RNN variants trained for 40 epochs, \%)}
+\label{tab:ablation}
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccr@{}}
+\toprule
+\textbf{Variant} & \textbf{AC} & \textbf{DR} & \textbf{FPR} & \textbf{Train (s)} \\
+\midrule
+RNN, seq.\ length 1 ($\equiv$ sigmoid MLP) & 75.47 & 62.65 & 7.58 & 101.1 \\
+RNN, seq.\ length 10 (replication)        & 76.06 & 63.62 & 7.50 & 291.3 \\
+MLP (80), ReLU + Adam                     & 80.48 & 68.09 & 3.14 & 14.4 \\
+\bottomrule
+\end{tabular*}
+\end{table}

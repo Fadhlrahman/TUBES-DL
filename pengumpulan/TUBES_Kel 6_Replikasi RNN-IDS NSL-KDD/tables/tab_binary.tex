@@ -1,0 +1,36 @@
+% Sumber: update/outputs/7_tabel_akhir_biner.csv, 7_1b_sebelum_vs_sesudah_biner.csv, 6_1_ml_bin.csv
+% Tabel WAJIB panduan: replikasi + usulan + angka paper dalam satu tabel.
+\begin{table}[htbp]
+\centering
+\caption{Binary classification on KDDTest+ (Protocol B), in \%}
+\label{tab:binary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Group} & \textbf{Model} & \textbf{AC} & \textbf{DR} & \textbf{FPR} & \textbf{AC-21} \\
+\midrule
+Paper     & RNN-IDS~\cite{yin2017rnnids}       & 83.28 & 72.95 & 3.07 & 68.55 \\
+Replication & RNN-IDS (ours)                   & 77.91 & 66.76 & 7.36 & 57.97 \\
+\midrule
+\multirow{2}{*}{Proposed} & CNN-BiGRU     & 77.87 & 66.53 & 7.15 & 57.95 \\
+ & \textbf{ResMLP}$^{\dagger}$ & 80.84$\pm$0.62 & 71.23$\pm$0.75 & 6.47$\pm$1.07 & 63.85$\pm$1.24 \\
+\midrule
+\multirow{7}{*}{ML base.$^{\dagger}$} & MLP (128-64, Adam) & 81.31$\pm$0.97 & 70.66$\pm$0.44 & 4.63$\pm$2.04 & 64.49$\pm$1.81 \\
+ & Decision tree (CART) & 80.20$\pm$0.89 & 67.83$\pm$1.65 & 3.45$\pm$0.35 & 62.62$\pm$1.74 \\
+ & HistGB & 79.83$\pm$0.41 & 66.70$\pm$0.71 & 2.82$\pm$0.04 & 61.63$\pm$0.78 \\
+ & AdaBoost & 79.01$\pm$0.00 & 65.95$\pm$0.00 & 3.72$\pm$0.00 & 60.18$\pm$0.00 \\
+ & Random Forest     & 77.04$\pm$0.28 & 61.69$\pm$0.49 & 2.68$\pm$0.03 & 56.31$\pm$0.53 \\
+ & Linear SVM & 75.14$\pm$0.00 & 62.13$\pm$0.00 & 7.67$\pm$0.00 & 52.90$\pm$0.00 \\
+ & Naive Bayes & 56.58$\pm$0.00 & 24.19$\pm$0.00 & 0.62$\pm$0.00 & 34.57$\pm$0.00 \\
+\midrule
+2026 lit. & CNN-LSTM~\cite{jain2026cnnlstm}    & 79.36 & 69.43 & $\sim$7.5$^{\ddagger}$ & --- \\
+\bottomrule
+\end{tabular}}
+\\[2pt]
+\begin{minipage}{\columnwidth}\scriptsize
+$^{\dagger}$ Mean$\pm$std over 5 seeds (population std).
+\\ $^{\ddagger}$ Derived from the values reported in~\cite{jain2026cnnlstm}, not stated directly.
+\end{minipage}
+\end{table}

@@ -1,0 +1,9 @@
+% ================= ABSTRACT (sekitar 200 kata) =================
+\begin{abstract}
+Intrusion detection accuracies reported on NSL-KDD are often very high but hard to compare because evaluation protocols differ. This study replicates the RNN-IDS of Yin et al.\ for binary and five-class classification, with all preprocessing fitted on KDDTrain+ only. The replication is close to the original training accuracy, but its KDDTest+ accuracy is only 77.91\% (binary) and 75.26\% (five-class), 5--6 points below the reported values. Our recomputation also shows that the reported 83.28\% is the accuracy, not the detection rate. Of our two proposed models, CNN-BiGRU does not improve on RNN-IDS, while ResMLP reaches 80.84$\pm$0.62\% and 78.46$\pm$0.81\% over five seeds, and its binary gain is significant under McNemar's test. This is slightly above the CNN-LSTM of Jain et al.\ under the same protocol. However, a plain MLP is significantly better on the binary task, HistGradientBoosting is on par on the five-class task, and an ablation shows that the gain comes from the training recipe rather than from recurrence. On a random 80:20 split, the strongest models, including a single decision tree, exceed 99.7\% on the binary task and then drop by 18--23 points when tested on KDDTest+. The 99\% accuracies reported by 2026 studies therefore reflect the evaluation protocol more than the models.
+\end{abstract}
+
+\begin{IEEEkeywords}
+intrusion detection, NSL-KDD, recurrent neural network, residual MLP, reproducibility,
+evaluation protocol
+\end{IEEEkeywords}

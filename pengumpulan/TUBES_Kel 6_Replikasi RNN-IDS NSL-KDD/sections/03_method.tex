@@ -1,0 +1,57 @@
+% ================= III. METHODOLOGY (~1.5 pages) =================
+
+\subsection{Preprocessing}
+\konsep{Sama untuk semua model: (1) $\log_{10}(x+1)$ pada duration, src\_bytes, dst\_bytes;
+(2) one-hot encoding 3 fitur kategorikal sehingga $41\rightarrow122$ fitur; (3) Min--Max ke
+$[0,1]$. Encoder dan scaler di-\emph{fit} HANYA pada KDDTrain+ (bebas data leakage). Model usulan
+memakai versi tereduksi 115 fitur (buang 1 fitur konstan + 6 fitur dengan $|r|>0.95$).}
+
+\subsection{Replication: RNN-IDS}
+\konsep{Jelaskan Algorithm~1 paper dan bahwa data dibentuk menjadi sekuens 10 baris berurutan
+agar $W_{hh}$ aktif.}
+\begin{equation}
+  \begin{aligned}
+  \mathbf{h}_t &= \sigma\left(W_{hx}\mathbf{x}_t + W_{hh}\mathbf{h}_{t-1} + \mathbf{b}_h\right),\\
+  \hat{\mathbf{y}}_t &= \mathrm{softmax}\left(W_{yh}\mathbf{h}_t + \mathbf{b}_y\right)
+  \end{aligned}
+  \label{eq:rnn}
+\end{equation}
+\konsep{Detail yang TIDAK tertulis di paper dan asumsi kita: batch size (16), inisialisasi
+(Xavier uniform), cara membentuk sekuens. Rujuk Tabel~\ref{tab:hyper}.}
+
+\subsection{Proposed Model 1: CNN-BiGRU-IDS}
+\konsep{Conv1D(32, $k$=5) $\rightarrow$ GELU $\rightarrow$ MaxPool(2) $\rightarrow$
+BiGRU(64$\times$2) $\rightarrow$ global average pooling $\rightarrow$ LayerNorm $\rightarrow$
+Dropout $\rightarrow$ FC(64) $\rightarrow$ FC(out). Varian 5 kelas memakai smoothed class weights
+$w_c \propto (N/n_c)^{0.35}$.}
+
+\subsection{Proposed Model 2: ResMLP-IDS}
+\konsep{Motivasi: NSL-KDD adalah data tabular; urutan baris tidak bermakna temporal, sehingga MLP
+dalam dengan skip connection lebih sesuai. Arsitektur: in\_proj
+$115\rightarrow128$ (BN, GELU, Dropout) $\rightarrow$ 2 ResBlock $\rightarrow$ Linear.}
+\begin{equation}
+  \begin{aligned}
+  \mathbf{u} &= \mathrm{Drop}\big(\mathrm{GELU}(\mathrm{BN}(W_1\mathbf{x}))\big),\\
+  \mathbf{z} &= \mathrm{GELU}\big(\mathbf{x} + \mathrm{BN}(W_2\mathbf{u})\big)
+  \end{aligned}
+  \label{eq:resblock}
+\end{equation}
+\konsep{Training: AdamW (lr $10^{-3}$, weight decay $10^{-3}$), label
+smoothing 0.03, batch 256, maks.\ 35 epoch, early stopping (patience 8) pada validasi stratified
+15\% dari KDDTrain+.}
+
+\input{tables/tab_hyper}
+
+\subsection{Evaluation Protocol and Metrics}
+\begin{equation}
+  \begin{aligned}
+  \mathrm{AC} &= \frac{TP+TN}{TP+TN+FP+FN},\\
+  \mathrm{DR} &= \frac{TP}{TP+FN},\qquad
+  \mathrm{FPR} = \frac{FP}{FP+TN}
+  \end{aligned}
+  \label{eq:metrics}
+\end{equation}
+\konsep{Protocol B (utama) dan Protocol A; 5 seed $\{42, 7, 123, 2024, 777\}$, mean$\pm$std;
+7 baseline ML; uji McNemar, $\chi^2 = (|b-c|-1)^2/(b+c)$. Lingkungan: RTX 3070
+Laptop GPU, PyTorch, scikit-learn.}
+

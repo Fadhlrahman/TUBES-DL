@@ -1,0 +1,21 @@
+% Sumber: update/outputs/6_6_grid_rnn_bersih.csv (biner, 40 epoch)
+\begin{table}[htbp]
+\centering
+\caption{RNN-IDS hyperparameter grid (binary, 40 epochs, \%)}
+\label{tab:grid}
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+\textbf{Hidden units} & \textbf{Learning rate} & \textbf{Validation AC} & \textbf{KDDTest+ AC} \\
+\midrule
+20  & 0.1 & 98.19 & 76.99 \\
+80  & 0.1 & 97.68 & 76.20 \\
+80  & 0.5 & \textbf{99.34} & 78.98 \\
+240 & 0.5 & 99.19 & \textbf{79.70} \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\columnwidth}\scriptsize
+Bold: best value per selection criterion.
+\end{minipage}
+\end{table}

@@ -1,0 +1,65 @@
+% =====================================================================
+%  Laporan Tugas Besar Pembelajaran Mendalam — RNN-IDS on NSL-KDD
+%  Template : IEEE conference (IEEEtran), English, target 6–8 pages
+%  Compile  : latexmk -pdf main.tex
+% =====================================================================
+\documentclass[a4paper,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{stfloats} % agar table* bisa memakai [b]
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fontawesome5}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+% Catatan konsep (teks biru). Set ke \showkonsepfalse sebelum dikumpulkan.
+\newif\ifshowkonsep
+\showkonseptrue
+\newcommand{\konsep}[1]{\ifshowkonsep{\color{blue}\footnotesize[Konsep: #1]}\fi}
+
+% Bagian yang belum selesai ditulis (II-B Pipeline dst.). Set ke \showdrafttrue untuk menampilkannya lagi.
+\newif\ifshowdraft
+\showdraftfalse
+\newcommand{\pp}{\,pp}
+% ---------------------------------------------------------------------
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Replication of RNN-IDS on NSL-KDD and Evaluation of CNN-BiGRU and ResMLP as Alternatives}
+
+\author{
+\IEEEauthorblockN{Aliza Nurfitrian Meizahra, Fadhlrahman Fitra Arsil, Faridz Ramadhan Kampi}
+\IEEEauthorblockA{\textit{Master of Electrical Engineering, Telkom University}\\
+Bandung, Indonesia}
+}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_dataset}
+% 03_method.tex tidak dipakai lagi: isinya sudah ada di II-B dan III-A.
+\input{sections/04_results}
+\input{sections/05_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\input{sections/06_appendix}
+
+\end{document}

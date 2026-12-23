@@ -1,0 +1,28 @@
+% Sumber: notebook sel 21-26 (RNN), 33 (CNN-BiGRU), 42 (ResMLP)
+\begin{table}[htbp]
+\centering
+\caption{Model configurations}
+\label{tab:hyper}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{RNN-IDS (rep.)} & \textbf{CNN-BiGRU} & \textbf{ResMLP} \\
+\midrule
+Input features   & 122 & 115 (bin) / 122 (5-cls) & 115 \\
+Core             & RNN, 80 sigmoid & Conv1D(32)+BiGRU(64$\times$2) & 128-d, 2 res.\ blocks \\
+Activation       & sigmoid & GELU & GELU \\
+Normalization    & --- & LayerNorm & BatchNorm \\
+Dropout          & --- & 0.35 & 0.35 \\
+Optimizer        & SGD & AdamW & AdamW \\
+Learning rate    & 0.1 (bin) / 0.5 (5-cls) & $10^{-3}$, cosine & $10^{-3}$, cosine \\
+Weight decay     & --- & $10^{-3}$ & $10^{-3}$ \\
+Grad.\ clipping  & --- & 1.0 & 1.0 \\
+Batch size       & 16 (seq.\ of 10) & 256 & 256 \\
+Epochs           & 100 (bin) / 80 (5-cls) & $\le$35, early stop & $\le$35, early stop \\
+Model kept       & last epoch & best val.\ loss & best val.\ loss \\
+Seeds            & 1 & 1 & 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

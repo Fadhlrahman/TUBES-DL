@@ -1,0 +1,31 @@
+% Sumber angka: update/outputs/6_1_ml_bin.csv, 6_4_protokolA_ml_bin.csv,
+% 6_3_resmlp_multiseed.csv, 6_4_protokolA_resmlp_bin.csv (biner, mean +- std 5 seed)
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=1pt, bar width=10pt, width=\columnwidth, height=4.8cm, area legend,
+  ymin=70, ymax=104, ylabel={Accuracy (\%)}, ylabel style={font=\footnotesize},
+  symbolic x coords={ResMLP,MLP,DT,RF,HistGB},
+  xticklabels={ResMLP,MLP,{Decision\\tree},{Random\\Forest},HistGB},
+  xtick=data, tick label style={font=\scriptsize}, xticklabel style={align=center},
+  ymajorgrids, grid style={dotted,gray!60}, axis x line*=bottom, axis y line*=left,
+  enlarge x limits=0.14,
+  nodes near coords,
+  every node near coord/.append style={font=\tiny, yshift=2.5pt, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=2},
+  error bars/y dir=both, error bars/y explicit,
+  error bars/error bar style={black, line width=0.4pt},
+]
+\addplot[fill=blue!25, draw=blue!60!black] coordinates {
+  (ResMLP,99.80) +- (0,0.02) (MLP,99.74) +- (0,0.04) (DT,99.84) +- (0,0.02)
+  (RF,99.88) +- (0,0.02) (HistGB,99.91) +- (0,0.01)};
+\addplot[fill=blue!70!black, draw=blue!70!black] coordinates {
+  (ResMLP,80.84) +- (0,0.62) (MLP,81.31) +- (0,0.97) (DT,80.20) +- (0,0.89)
+  (RF,77.04) +- (0,0.28) (HistGB,79.83) +- (0,0.41)};
+\legend{Protocol A (80:20 split), Protocol B (KDDTest+)}
+\end{axis}
+\end{tikzpicture}
+\caption{Binary accuracy of the same models under Protocol A and Protocol B (mean $\pm$ std over 5 seeds).}
+\label{fig:protocol}
+\end{figure}

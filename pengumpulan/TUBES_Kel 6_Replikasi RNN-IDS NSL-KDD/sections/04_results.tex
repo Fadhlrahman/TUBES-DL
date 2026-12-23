@@ -1,0 +1,54 @@
+% ================= III. EXPERIMENTS AND RESULTS =================
+\section{Experiments and Results}
+\label{sec:results}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+All experiments were run on a Windows laptop with an NVIDIA GeForce RTX 3070 Laptop GPU (CUDA enabled), using Python 3.14.8, PyTorch 2.11.0 \cite{paszke2019pytorch} (CUDA 12.8), scikit-learn 1.9.1 \cite{pedregosa2011sklearn}, and Pandas 3.1.2. The classical baselines use the default scikit-learn settings, except for Random Forest (200 trees), AdaBoost (100 estimators), HistGB (200 iterations), and linear SVM (2,000 iterations). The MLP baseline has two hidden layers of 128 and 64 units and is trained with Adam, a batch size of 256, and early stopping. Models run with five seeds \{42, 7, 123, 2024, 777\} are reported as mean $\pm$ standard deviation. GPU training is not fully deterministic, so single-seed results should be read with care. The configurations of the three neural models are summarized in Table~\ref{tab:hyper}.
+
+\input{tables/tab_hyper}
+
+\subsection{Replication Results}
+\label{sec:rep}
+The results under Protocol B are shown in Table~\ref{tab:binary} for the binary task and Table~\ref{tab:multi} for the five-class task. Our replication reaches 77.91\% on the binary task and 75.26\% on the five-class task, which is 5.37 and 6.03 points below the values reported by Yin et al. Yet its training accuracy is close to that of the paper (99.17\% vs.\ 99.81\% for binary and 99.57\% vs.\ 99.53\% for five-class). The largest error is in the R2L class, where 2,493 of the 2,754 samples are predicted as Normal. As a result, the R2L DR is only 9.22\%, far below the 24.69\% in the paper (Yin mapping).
+
+\input{tables/tab_binary}
+% Tabel IV dipanggil di akhir II-A (lihat 02_dataset.tex); jangan dihapus, lanjutkan penomoran ke V.
+\setcounter{table}{4}
+
+When we recompute the metrics from the confusion matrix of Yin et al., the 83.28\% that they describe as a detection rate is in fact the accuracy, while the actual DR is 72.95\%. The per-class FPR values they report also cannot be reproduced from that confusion matrix. Apart from the label mapping (Section~\ref{sec:dataset}), we identify three likely causes of the gap. First, the settings that Yin et al.\ did not report (Section~\ref{sec:pipeline}) had to be chosen by us. Second, Yin et al.\ report a range of [0, 58329] for \texttt{duration}, whereas its maximum in \texttt{KDDTrain+} is 42,908. The value 58,329 comes from the test data, which suggests that their scaler was fitted on the training and test data together. Third, Yin et al.\ selected their settings on the test data, and we measure the size of this bias in Section~\ref{sec:ablation}.
+
+\subsection{Proposed Models}
+\label{sec:proposed}
+CNN-BiGRU does not improve on the replication, with 77.87\% on the binary task and 74.68\% on the five-class task. A likely reason is that convolution along the feature axis has little meaning, because the column order of tabular data is arbitrary. Adding class weights raises the U2R DR to 34.33\%, but the overall accuracy drops to 74.30\%.
+
+ResMLP reaches 80.84 $\pm$ 0.62\% on the binary task and 78.46 $\pm$ 0.81\% on the five-class task, an improvement of 2.93 and 3.20 points over the replication. Under the Yin mapping, the R2L DR rises from 9.22\% to 28.61\% and the U2R DR from 4.00\% to 12.30\%. However, the Probe DR falls from 74.56\% to 70.93\%, and both the DoS and Probe DR remain below those of Yin et al. Under the standard mapping, the U2R DR of ResMLP (36.72\%) is also lower than that of the CNN-LSTM of Jain et al.\ (44.78\%). To check whether the gain over RNN-IDS is significant, we apply McNemar's test to the binary predictions. The results are shown in Table~\ref{tab:mcnemar}.
+
+\input{tables/tab_mcnemar}
+
+The difference between ResMLP and RNN-IDS is significant. ResMLP is correct on 1,003 samples that RNN-IDS gets wrong, while the reverse holds for only 567 samples. Even so, ResMLP does not beat every baseline. On the binary task, the 128--64 MLP reaches 81.31 $\pm$ 0.97\%, and McNemar's test at seed 42 shows that the MLP is significantly better (876 vs.\ 380). Even a single decision tree reaches 80.20 $\pm$ 0.89\%, only 0.64 points below ResMLP. On the five-class task, ResMLP is on par with HistGB (78.22 $\pm$ 0.70\%). In addition, the binary FPR of ResMLP (6.47\%) is still higher than that of HistGB (2.82\%).
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+Table~\ref{tab:ablation} shows where the accuracy gain comes from on the binary task (one seed, with the RNN variants trained for 40 epochs). We compare RNN-IDS with a sequence length of 1, which is equivalent to a sigmoid MLP, RNN-IDS with a sequence length of 10, and an MLP with ReLU and Adam. Increasing the sequence length from 1 to 10 adds only 0.59 points (75.47\% to 76.06\%). This small effect is consistent with the row order of NSL-KDD, which carries no temporal information. The probability that two neighboring rows share the same label is 0.503 in \texttt{KDDTrain+}, almost the same as 0.502 when the rows are shuffled, so the hidden-to-hidden weights $W_{hh}$ have almost no pattern to learn. In contrast, the MLP with ReLU and Adam reaches 80.48\%, or 4.42 points above RNN-IDS, and trains about 20 times faster (14.4 vs.\ 291.3 seconds). Most of the gain therefore comes from the training recipe rather than from recurrence. This comparison is not fully controlled, however. The run with a sequence length of 1 uses a batch size of 256 while the run with a length of 10 uses 16, and the MLP is a scikit-learn model with its default batch size of 200, trained with early stopping rather than for a fixed 40 epochs. The activation and optimizer were also changed together.
+
+\input{tables/tab_ablation}
+
+To measure the bias of selecting settings on the test data, we trained four RNN-IDS configurations for 40 epochs and recorded their validation and \texttt{KDDTest+} accuracies (Table~\ref{tab:grid}). Selecting by validation accuracy picks 80 units with a learning rate of 0.5, which gives 78.98\% on \texttt{KDDTest+}. Selecting directly on \texttt{KDDTest+} picks 240 units with a learning rate of 0.5, which gives 79.70\%. The test-based selection used by Yin et al.\ thus explains only 0.72 points of the replication gap.
+
+\input{tables/tab_grid}
+
+\subsection{Comparison with 2026 Studies}
+\label{sec:literature}
+\input{tables/tab_protocolA}
+
+Under Protocol B (Tables~\ref{tab:binary} and~\ref{tab:multi}), ResMLP is 1.48 points above the CNN-LSTM of Jain et al.\ \cite{jain2026cnnlstm} on the binary task (80.84\% vs.\ 79.36\%) and 0.85 points above it on the five-class task (78.46\% vs.\ 77.61\%). These margins are small. In the Protocol B table of Jain et al.\ themselves, SVM (RBF) reaches 81.05\%, above both their CNN-LSTM and our ResMLP, and gradient boosting reaches 80.73\%. The results under Protocol A, which is used by Kumar et al.\ \cite{kumar2026anomaly} and Jain et al., are shown in Table~\ref{tab:protocolA}.
+
+Under Protocol A, all of our models in Table~\ref{tab:protocolA} exceed 99.7\%, including a single decision tree (99.84\%). The 99.96\% of Kumar et al.\ and the 99.28\% of Jain et al.\ therefore reflect the evaluation protocol more than the strength of their models, because the test data come from the same distribution as the training data. ResMLP itself drops from 99.80\% under Protocol A to 80.84\% under Protocol B, so the two numbers cannot be compared directly. The CNN-LSTM of Jain et al.\ shows the same drop, from 99.28\% to 79.36\%. Fig.~\ref{fig:protocol} shows that this pattern holds for every model in the figure, with binary accuracy falling by 18--23 points from Protocol A to Protocol B. Because our Protocol A scaler is fitted before splitting (Section~\ref{sec:pipeline}), these results may be slightly optimistic, but this does not affect Protocol B.
+
+\input{figures/fig_protocol}
+
+
+\subsection{Limitations}
+\label{sec:limits}
+The DR for R2L and U2R is still low. U2R also has only 67 test samples (200 under the Yin mapping), so its numbers can change with just a few predictions. RNN-IDS and CNN-BiGRU were run with a single seed, and McNemar's test covers only three binary pairs at seed 42. The MLP in that test also uses the default scikit-learn batch size of 200, unlike the five-seed baseline, which uses 256. The 115-feature variant and the choice of proposed architectures were made after looking at \texttt{KDDTest+} results, so they may carry the same selection bias that we measured for Yin et al. Finally, the original code of Yin et al.\ is not available, and the evaluation is limited to NSL-KDD.

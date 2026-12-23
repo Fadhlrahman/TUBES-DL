@@ -1,0 +1,33 @@
+% Sumber: update/outputs/7_tabel_akhir_5kelas.csv, 7_1b_sebelum_vs_sesudah_5kelas.csv,
+%         6_3_resmlp_multiseed.csv, 6_1_ml_5cls.csv
+\begin{table*}[htbp]
+\centering
+\caption{Five-class classification on KDDTest+ (Protocol B), in \%. Per-class columns are detection rates.}
+\label{tab:multi}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccccc@{}}
+\toprule
+\textbf{Group} & \textbf{Model} & \textbf{Map} & \textbf{AC} & \textbf{AC-21} & \textbf{DoS} & \textbf{Probe} & \textbf{R2L} & \textbf{U2R} \\
+\midrule
+Paper & RNN-IDS~\cite{yin2017rnnids} & Yin & 81.29 & 64.67 & 83.49 & 83.40 & 24.69 & 11.50 \\
+\multirow{2}{*}{Replication} & RNN-IDS (ours) & Yin & 75.26 & 53.26 & 78.99 & 74.56 & 9.22 & 4.00 \\
+ & RNN-IDS (ours) & Std & 75.26 & 53.27 & 78.97 & 74.56 & 8.84 & 11.94 \\
+\midrule
+\multirow{5}{*}{Proposed} & CNN-BiGRU & Std & 74.68 & 52.45 & 74.99 & 71.29 & 1.53 & 0.00 \\
+ & CNN-BiGRU + class weights & Std & 74.30 & 51.67 & 75.76 & 70.05 & 4.12 & 34.33 \\
+ & \textbf{ResMLP}$^{\dagger}$ & Yin & 78.46$\pm$0.81 & 59.33$\pm$1.53 & 80.14$\pm$2.44 & 70.93$\pm$1.98 & 28.61$\pm$4.72 & 12.30$\pm$1.21 \\
+ & \textbf{ResMLP}$^{\dagger}$ & Std & 78.46$\pm$0.81 & 59.33$\pm$1.53 & 80.11$\pm$2.44 & 70.93$\pm$1.98 & 27.31$\pm$4.50 & 36.72$\pm$3.61 \\
+ & ResMLP + class weights (seed 42) & Std & 79.20 & 60.82 & 82.73 & 72.41 & 27.35 & 44.78 \\
+\midrule
+\multirow{2}{*}{ML baselines$^{\dagger}$} & HistGradientBoosting & Std & 78.22$\pm$0.70 & 58.60$\pm$1.33 & --- & --- & --- & --- \\
+ & MLP (128-64, Adam) & Std & 77.55$\pm$1.38 & 57.40$\pm$2.66 & --- & --- & --- & --- \\
+\midrule
+2026 lit. & CNN-LSTM~\cite{jain2026cnnlstm} & Std & 77.61 & --- & 79.23 & 58.41 & 26.59 & 44.78 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\footnotesize
+$^{\dagger}$ Mean$\pm$std over 5 seeds (population std).
+Per-class DR must be compared with~\cite{yin2017rnnids} under the Yin map only (U2R: 200 test samples vs.\ 67 under the standard map).
+\end{minipage}
+\end{table*}
