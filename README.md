@@ -37,6 +37,7 @@ Semua model dievaluasi dengan metrik yang sama seperti di paper utama, yaitu aku
 ├── TUBES_DL.ipynb                           # Notebook utama (100 sel, 27 sel kode lengkap dengan hasil dan analisis)
 ├── Panduan_Tugas_Besar_Ganjil_2627.pdf
 ├── .gitignore
+├── LICENSE                                  # Lisensi Apache 2.0
 └── README.md
 ```
 
@@ -44,40 +45,119 @@ Semua model dievaluasi dengan metrik yang sama seperti di paper utama, yaitu aku
 
 ## Dataset NSL-KDD
 
-Dataset yang dipakai adalah **NSL-KDD** dari Canadian Institute for Cybersecurity, University of New Brunswick (https://www.unb.ca/cic/datasets/nsl.html; Tavallaee dkk., 2009). Kami membaca versi file .txt (bukan .arff) karena file .txt memuat nama serangan spesifik untuk klasifikasi 5 kelas.
+Dataset yang dipakai adalah **NSL-KDD** (Tavallaee dkk., 2009). Kami membaca versi file .txt (bukan .arff) karena file .txt memuat nama serangan spesifik untuk klasifikasi 5 kelas.
 
-- **KDDTrain+.txt (125.973 baris):** data latih utama, terdiri dari Normal (67.343), DoS (45.927), Probe (11.656), R2L (995), dan U2R (52), mencakup 22 jenis serangan.
-- **KDDTest+.txt (22.544 baris):** data uji resmi yang memuat **17 jenis serangan baru** (3.750 baris atau 16,63%) yang tidak ada di data latih.
+**Letak Dataset & Sumber Unduhan:**
+- **Lokasi di repositori ini:** folder **archive/** (berada di direktori utama, sejajar dengan TUBES_DL.ipynb):
+  - archive/KDDTrain+.txt
+  - archive/KDDTest+.txt
+  - archive/KDDTest-21.txt
+- **Sumber resmi (UNB CIC):** https://www.unb.ca/cic/datasets/nsl.html
+- **Mirror publik (Kaggle):** https://www.kaggle.com/datasets/hassan06/nslkdd
+- *(Jika mengunduh ulang secara manual, letakkan seluruh file .txt tersebut di dalam folder **archive/** di root proyek agar langsung terbaca otomatis oleh notebook.)*
+
+**Rincian Berkas yang Digunakan:**
+- **archive/KDDTrain+.txt (125.973 baris):** data latih utama, terdiri dari Normal (67.343), DoS (45.927), Probe (11.656), R2L (995), dan U2R (52), mencakup 22 jenis serangan.
+- **archive/KDDTest+.txt (22.544 baris):** data uji resmi yang memuat **17 jenis serangan baru** (3.750 baris atau 16,63%) yang tidak ada di data latih.
   - Pemetaan standar: Normal 9.711, DoS 7.460, Probe 2.421, R2L 2.885, U2R 67.
   - Pemetaan gaya paper Yin (Bagian 6.2): Normal 9.711, DoS 7.458, Probe 2.421, R2L 2.754, U2R 200 (cocok 100% dengan Tabel 1 paper).
-- **KDDTest-21.txt (11.850 baris):** subset uji yang lebih sulit dari KDDTest+ karena sampel mudah (difficulty_level == 21) dibuang; 81,84% isinya berupa serangan.
+- **archive/KDDTest-21.txt (11.850 baris):** subset uji yang lebih sulit dari KDDTest+ karena sampel mudah (difficulty_level == 21) dibuang; 81,84% isinya berupa serangan.
 
 ---
 
-## Spesifikasi Lingkungan & Cara Menjalankan
+## Kebutuhan Hardware, Python, & Library (Requirements)
 
-Eksperimen dijalankan di Windows menggunakan GPU NVIDIA GeForce RTX 3070 Laptop GPU dengan versi library berikut:
-- Python 3.14.8
-- PyTorch 2.11.0+cu128 (CUDA aktif)
-- pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, scipy 1.18.1
-- matplotlib 3.11.2, seaborn 0.13.2, ipykernel 7.4.0
+### 1. Kebutuhan Hardware
+| Komponen | Spesifikasi Uji Coba Kami | Minimum yang Disarankan |
+|---|---|---|
+| **GPU** | NVIDIA GeForce RTX 3070 Laptop GPU (CUDA aktif) | Opsional (bisa jalan di CPU saja, namun waktu latih jauh lebih lama) |
+| **RAM** | 16 GB | Minimal 8 GB (disarankan 16 GB untuk uji multi-seed & Gradient Boosting) |
+| **Penyimpanan** | SSD | Minimal 5 GB ruang kosong (untuk instalasi PyTorch CUDA, dataset, dan output) |
+| **Sistem Operasi** | Windows 11 (PowerShell) | Windows 10/11, Linux, atau macOS |
 
-Langkah menjalankan ulang dari awal di PowerShell:
+### 2. Versi Python & Library yang Digunakan
+Seluruh eksperimen dijalankan menggunakan **Python 3.14.8** dengan daftar library berikut:
 
+| Library | Versi | Fungsi Utama |
+|---|---|---|
+| **torch (PyTorch)** | 2.11.0+cu128 | Membangun dan melatih model RNN_IDS, CNN_BiGRU_IDS, dan ResMLP_IDS di GPU CUDA |
+| **pandas** | 3.1.2 | Membaca file .txt NSL-KDD, memetakan label, dan menyusun tabel hasil (.csv) |
+| **numpy** | 2.5.5 | Operasi matriks dan array numerik |
+| **scikit-learn** | 1.9.1 | OneHotEncoder, MinMaxScaler, StratifiedShuffleSplit, metrik evaluasi, dan 7 model ML klasik |
+| **scipy** | 1.18.1 | Perhitungan uji statistik McNemar (distribusi Chi-Square) |
+| **matplotlib** | 3.11.2 | Membuat grafik kurva latihan, distribusi kelas, confusion matrix, dan grafik perbandingan |
+| **seaborn** | 0.13.2 | Visualisasi boxplot outlier dan heatmap korelasi fitur |
+| **ipykernel** | 7.4.0 | Menjalankan kernel Python (.venv) di VS Code / Jupyter Notebook |
+
+---
+
+## Cara Menjalankan Proyek dari Awal
+
+Ikuti langkah-langkah berikut di terminal **PowerShell** (Windows) untuk menjalankan ulang proyek dari awal:
+
+### Langkah 1 — Unduh / Clone Repositori & Cek Dataset
 ```powershell
-# 1. Buat dan aktifkan virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+git clone <URL_REPOSITORI_GITHUB>
+cd <NAMA_FOLDER_PROYEK>
+```
+Pastikan di dalam folder **archive/** sudah tersedia tiga file utama: **KDDTrain+.txt**, **KDDTest+.txt**, dan **KDDTest-21.txt**.
 
-# 2. Instal library yang dibutuhkan
+### Langkah 2 — Buat dan Aktifkan Virtual Environment (.venv)
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+*(Jika menggunakan Linux/macOS, aktifkan dengan perintah source .venv/bin/activate.)*
+
+### Langkah 3 — Instal Semua Library yang Dibutuhkan
+Untuk komputer dengan **GPU NVIDIA (CUDA 12.8)**:
+```powershell
 python -m pip install --upgrade pip
-python -m pip install ipykernel pandas scikit-learn scipy matplotlib seaborn
+python -m pip install ipykernel pandas numpy scikit-learn scipy matplotlib seaborn
 python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
 ```
+Jika menjalankan **tanpa GPU NVIDIA (CPU saja)**, ganti baris instalasi PyTorch terakhir menjadi:
+```powershell
+python -m pip install torch
+```
 
-*(Jika tidak memakai GPU NVIDIA/CUDA, cukup jalankan perintah python -m pip install torch.)*
+### Langkah 4 — Verifikasi Environment & GPU (Opsional)
+```powershell
+python -c "import torch, pandas, sklearn; print('PyTorch:', torch.__version__, '| CUDA aktif:', torch.cuda.is_available())"
+```
 
-Setelah itu, buka **TUBES_DL.ipynb** di VS Code atau Jupyter Lab, pilih kernel **.venv**, lalu jalankan sel secara berurutan. Menjalankan seluruh notebook dari awal sampai akhir memakan waktu sekitar 1–2 jam karena ada pengujian 5 seed dan uji ablasi. Seluruh tabel hasil (.csv) dan grafik (.png) sudah tersimpan siap pakai di folder **outputs/**.
+### Langkah 5 — Jalankan Notebook
+1. Buka file **TUBES_DL.ipynb** menggunakan VS Code (dengan ekstensi Jupyter) atau Jupyter Lab.
+2. Pilih kernel Python yang mengarah ke **.venv**.
+3. Jalankan seluruh sel secara berurutan dari atas ke bawah (**Run All**).
+
+**Catatan waktu eksekusi:**
+- Menjalankan seluruh 27 sel kode dari awal sampai akhir memakan waktu sekitar **1–2 jam** di GPU RTX 3070 (karena mencakup replikasi 100/80 epoch, evaluasi 5 seed untuk 7 baseline ML + ResMLP, Protocol-A 80:20, dan uji ablasi).
+- Jika hanya ingin melihat hasil tanpa melatih ulang, seluruh output sudah tersimpan lengkap di dalam **TUBES_DL.ipynb** serta diekspor ke folder **outputs/** (17 file .csv dan 1 grafik .png).
+
+---
+
+## Mengenal Metode Usulan: ResMLP_IDS vs RNN-IDS
+
+**Apa itu ResMLP?**
+ResMLP adalah singkatan dari *Residual Multilayer Perceptron*, yaitu pengembangan modern dari jaringan saraf MLP biasa yang ditambah *skip connection* (jalan pintas seperti pada ResNet). Arsitektur ini memang dirancang agar stabil dan kuat membaca pola pada data berbentuk tabel seperti NSL-KDD.
+
+**Bagaimana cara kerja ResMLP_IDS?**
+1. **Input 1 baris sekaligus:** model langsung membaca seluruh 115 fitur dari satu koneksi jaringan secara bersamaan (tidak dipotong menjadi urutan waktu).
+2. **Proyeksi awal:** 115 fitur dipetakan ke lapisan tersembunyi (*hidden layer*) agar siap diolah.
+3. **Blok Residual (*ResBlock*):** di dalam tiap blok, data melewati Linear → BatchNorm1d → GELU → Dropout. Hasil olahan blok tersebut lalu dijumlahkan kembali dengan input awal bloknya (y = F(x) + x). Jalan pintas ini menjaga agar informasi fitur asli tidak hilang dan gradien saat latihan mengalir lancar tanpa mengecil habis (*vanishing gradient*).
+4. **Lapisan output dan cara latih modern:** menghasilkan prediksi 2 kelas atau 5 kelas, dilatih menggunakan optimizer AdamW, *label smoothing*, dan *early stopping* dari data validasi untuk menahan *overfitting*.
+
+**Perbedaan utama ResMLP_IDS dengan RNN-IDS (Yin dkk., 2017):**
+
+| Aspek | RNN-IDS (Replikasi) | ResMLP_IDS (Usulan) |
+| :--- | :--- | :--- |
+| **Cara kerja dasar** | Berulang (*recurrent*): membawa memori (*hidden state*) dari baris sebelumnya ke baris berikutnya (seq_len=10). | Lurus (*feedforward*): mengolah setiap baris (115 fitur) secara mandiri dan paralel tanpa memori antar-baris. |
+| **Cocok untuk data** | Data berurutan seperti teks, audio, atau deret waktu. | Data tabel dengan baris independen seperti NSL-KDD. |
+| **Aktivasi & Optimizer** | Sigmoid + SGD (lebih lambat dan rentan *vanishing gradient*). | GELU + AdamW (lebih cepat stabil dan mudah konvergen). |
+| **Pencegah overfitting** | Tidak ada. | BatchNorm1d, Dropout, Weight Decay, Label Smoothing, dan Early Stopping. |
+| **Hasil di KDDTest+** | Biner: 77,91% \| 5-Kelas: 75,26% | Biner: 80,84 ± 0,62% \| 5-Kelas: 78,46 ± 0,81% (McNemar p < 0,001). |
 
 ---
 
@@ -154,3 +234,11 @@ Setelah itu, buka **TUBES_DL.ipynb** di VS Code atau Jupyter Lab, pilih kernel *
 - **Paper Acuan:** C. Yin, Y. Zhu, J. Fei, dan X. He, *"A Deep Learning Approach for Intrusion Detection Using Recurrent Neural Networks,"* IEEE Access, vol. 5, hlm. 21954–21961, 2017. DOI: 10.1109/ACCESS.2017.2762418.
 - **Paper Pembanding 1:** V. Jain dkk., *"Optimizing intrusion detection using a hybrid CNN LSTM deep learning framework on the NSL KDD dataset,"* Discover Computing, vol. 29:194, 2026. DOI: 10.1007/s10791-026-10056-6.
 - **Paper Pembanding 2:** L. K. Suresh Kumar dkk., *"Anomaly-based intrusion detection on benchmark datasets for network security: a comprehensive evaluation,"* Scientific Reports, 16:8507, 2026. DOI: 10.1038/s41598-026-38317-w.
+
+---
+
+## Lisensi
+
+Kode dan dokumentasi pada repositori ini dilisensikan di bawah **Apache License 2.0** — lihat berkas [LICENSE](LICENSE) untuk rincian lengkapnya.
+
+Dataset **NSL-KDD** tetap tunduk pada atribusi pemilik aslinya (Canadian Institute for Cybersecurity, University of New Brunswick — Tavallaee dkk., 2009), dan seluruh paper referensi tetap menjadi hak cipta penerbit masing-masing.
