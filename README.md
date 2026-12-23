@@ -31,8 +31,11 @@ Semua model dievaluasi dengan metrik yang sama seperti di paper utama, yaitu aku
 ```text
 .
 ├── archive/                                 # Dataset NSL-KDD (KDDTrain+.txt, KDDTest+.txt, KDDTest-21.txt)
-├── paper/                                   # Paper acuan utama (Yin dkk., 2017)
-├── paper perbandingan/                      # Dua paper pembanding 2026 (Jain dkk. & Kumar dkk.)
+├── paper/
+│   ├── 1_replikasi/                         # Paper acuan utama (Yin dkk., 2017)
+│   ├── 2_pembanding/                        # Dua paper pembanding 2026 (Jain dkk. & Kumar dkk.)
+│   ├── 3_sitasi/                            # Paper sitasi pendukung
+│   └── 4_filtering solusi/                  # Ekspor CSV Scopus (2 Des 2026), hasil_filtering_PRISMA.csv, & PRISMA_ringkasan.md
 ├── outputs/                                 # 17 tabel .csv hasil eksperimen + grafik 7_grafik_perbandingan.png
 ├── TUBES_DL.ipynb                           # Notebook utama (100 sel, 27 sel kode lengkap dengan hasil dan analisis)
 ├── Panduan_Tugas_Besar_Ganjil_2627.pdf
@@ -226,6 +229,16 @@ ResMLP adalah singkatan dari *Residual Multilayer Perceptron*, yaitu pengembanga
 | **6 (6.0–6.7)** | Pengujian 5 seed (7 baseline ML + ResMLP_IDS), pemetaan gaya Yin, Protocol-A 80:20, ablasi seq_len, uji bias hyperparameter, dan uji McNemar |
 | **7 (7.1–7.2B)** | Tabel gabungan akhir, tabel sebelum vs sesudah usulan, grafik 3 panel, dan analisis lengkap penyebab perbedaan akurasi |
 | **8** | Kesimpulan, keterbatasan, daftar file di outputs/, dan pernyataan penggunaan AI generatif |
+
+---
+
+## Penyaringan Literatur Solusi (PRISMA)
+
+Untuk mendokumentasikan dasar literatur dari model usulan (**CNN-BiGRU** dan **ResMLP**), kami melakukan pencarian literatur di **Scopus** dalam dua ronde pada **2 Desember 2026** menggunakan 6 kombinasi kueri yang menghasilkan **9 berkas ekspor CSV** (56 rekaman mentah: 35 rekaman di Ronde 1 dan 21 rekaman di Ronde 2).
+
+Proses penyaringan (*deduplikasi*, *screening* judul/abstrak, dan penilaian *eligibility*) dijalankan secara lokal menggunakan **Claude Code di terminal lokal milik Aliza Nurfitrian M.** (diperbarui pada **2 Desember 2026 pukul 10.42 WIB**). Karena dijalankan di terminal lokal, riwayat percakapan tidak memiliki tautan berbagi (*share link*), sehingga seluruh alur pencarian, 6 kueri Scopus, diagram PRISMA, dan rincian keputusan untuk seluruh artikel (menghasilkan **14 paper terpilih**) didokumentasikan lengkap pada:
+- [paper/4_filtering solusi/PRISMA_ringkasan.md](paper/4_filtering%20solusi/PRISMA_ringkasan.md)
+- [paper/4_filtering solusi/hasil_filtering_PRISMA.csv](paper/4_filtering%20solusi/hasil_filtering_PRISMA.csv)
 
 ---
 
