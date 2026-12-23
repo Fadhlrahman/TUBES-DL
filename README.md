@@ -97,8 +97,8 @@ Ikuti langkah-langkah berikut di terminal **PowerShell** (Windows) untuk menjala
 
 ### Langkah 1 — Unduh / Clone Repositori & Cek Dataset
 ```powershell
-git clone <URL_REPOSITORI_GITHUB>
-cd <NAMA_FOLDER_PROYEK>
+git clone https://github.com/Fadhlrahman/TUBES-DL.git
+cd TUBES-DL
 ```
 Pastikan di dalam folder **archive/** sudah tersedia tiga file utama: **KDDTrain+.txt**, **KDDTest+.txt**, dan **KDDTest-21.txt**.
 
